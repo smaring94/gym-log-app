@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+gym-log-backup-*.json
+.claude/
+SPEC.md
