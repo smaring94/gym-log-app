@@ -3,6 +3,7 @@ import { go } from './router'
 const TABS = [
   { path: '', label: 'Routines' },
   { path: 'calendar', label: 'Calendar' },
+  { path: 'progress', label: 'Progress' },
   { path: 'history', label: 'History' },
   { path: 'settings', label: 'Settings' },
 ]
@@ -16,7 +17,7 @@ export function TabBar({ current }: { current: string }) {
             key={t.path}
             type="button"
             aria-current={current === t.path ? 'page' : undefined}
-            className={`min-h-16 flex-1 font-semibold ${current === t.path ? 'text-lime-400' : 'text-zinc-400'}`}
+            className={`min-h-16 flex-1 text-sm font-semibold ${current === t.path ? 'text-lime-400' : 'text-zinc-400'}`}
             onClick={() => go(t.path)}
           >
             {t.label}
