@@ -131,7 +131,7 @@ export function MuscleBalance({ data }: { data: Data }) {
           </div>
         ))}
         <p className="text-xs text-zinc-500">
-          Main muscles count a full set and helper muscles half a set. A bar turns solid green when it reaches your goal.
+          Main muscles count a full set and helper muscles half a set. A bar turns solid green when it reaches your goal. On the figure, red means the goal is reached and yellow means just a little.
         </p>
       </Card>
 

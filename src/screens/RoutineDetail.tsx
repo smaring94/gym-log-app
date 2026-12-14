@@ -32,7 +32,7 @@ export function RoutineDetail({ data, id }: { data: Data; id: string }) {
             ))}
           </ul>
           <p className="text-xs text-zinc-500">
-            Sets per workout. Helper muscles count as half a set. Brighter green means more work.
+            Sets per workout. Helper muscles count as half a set. Red means the most work, yellow a little.
           </p>
         </Card>
       )}
