@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { addVolume, emptyVolume, MUSCLES, routineVolume, sets, type Volume } from '../data/muscles'
-import { BodyModel, type Levels } from '../ui/BodyModel'
+import { BodyModel, type Levels, type Notes } from '../ui/BodyModel'
 import { Button, Card, Page } from '../ui/components'
 import { Stepper } from '../ui/Stepper'
 import type { Data } from '../ui/useData'
@@ -45,6 +45,7 @@ export function MuscleBalance({ data }: { data: Data }) {
   }, [mode, data.routines, data.sessions, data.exercises, storedTimes, personId])
 
   const levels: Levels = Object.fromEntries(MUSCLES.map((m) => [m.id, Math.min(1, volume[m.id] / goal)]))
+  const notes: Notes = Object.fromEntries(MUSCLES.map((m) => [m.id, `${sets(volume[m.id])} of ${goal}`]))
   const below = MUSCLES.filter((m) => volume[m.id] < goal).sort((a, b) => volume[a.id] - volume[b.id])
   const anyWork = MUSCLES.some((m) => volume[m.id] > 0)
 
@@ -105,7 +106,7 @@ export function MuscleBalance({ data }: { data: Data }) {
       </Card>
 
       <Card className="space-y-4">
-        <BodyModel levels={levels} label={`Weekly work per muscle against a goal of ${goal} sets`} />
+        <BodyModel levels={levels} notes={notes} label={`Weekly work per muscle against a goal of ${goal} sets`} />
         {GROUPS.map((group) => (
           <div key={group}>
             <h3 className="pb-1 text-xs font-semibold uppercase text-zinc-500">{group}</h3>

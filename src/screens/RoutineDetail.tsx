@@ -1,6 +1,6 @@
 import { formatSets, formatTarget, lastSets } from '../data/logic'
 import { MUSCLES, musclesOf, routineVolume, sets } from '../data/muscles'
-import { BodyModel, type Levels } from '../ui/BodyModel'
+import { BodyModel, type Levels, type Notes } from '../ui/BodyModel'
 import { Button, Card, Page } from '../ui/components'
 import { MuscleChips, MuscleThumb } from '../ui/MuscleParts'
 import { go } from '../ui/router'
@@ -17,13 +17,14 @@ export function RoutineDetail({ data, id }: { data: Data; id: string }) {
   const most = Math.max(0, ...Object.values(volume))
   const worked = MUSCLES.filter((m) => volume[m.id] > 0).sort((a, b) => volume[b.id] - volume[a.id])
   const levels: Levels = Object.fromEntries(worked.map((m) => [m.id, volume[m.id] / most]))
+  const notes: Notes = Object.fromEntries(worked.map((m) => [m.id, `${sets(volume[m.id])} sets`]))
 
   return (
     <Page title={routine.name} back="" action={<Button onClick={() => go(`edit/${id}`)}>Edit</Button>}>
       {worked.length > 0 && (
         <Card className="space-y-3">
           <h2 className="font-bold">Muscles worked</h2>
-          <BodyModel levels={levels} label={`Muscles worked in ${routine.name}: ${worked.map((m) => m.label).join(', ')}`} />
+          <BodyModel levels={levels} notes={notes} label={`Muscles worked in ${routine.name}: ${worked.map((m) => m.label).join(', ')}`} />
           <ul className="flex flex-wrap gap-1.5">
             {worked.map((m) => (
               <li key={m.id} className="rounded-full bg-zinc-800 px-3 py-1 text-sm">

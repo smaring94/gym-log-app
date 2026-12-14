@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { cycleMuscle, MUSCLES, muscleLabel, musclesOf, stateOf } from '../data/muscles'
 import type { Exercise, ExerciseMuscles } from '../data/types'
-import { BodyModel, type Levels } from './BodyModel'
+import { BodyModel, type Levels, type Notes } from './BodyModel'
 import { Sheet } from './components'
 
 /** Main muscles light up fully, helpers about half. */
@@ -10,6 +10,13 @@ export function exerciseLevels(muscles: ExerciseMuscles): Levels {
   for (const id of muscles.secondary) levels[id] = 0.4
   for (const id of muscles.primary) levels[id] = 1
   return levels
+}
+
+export function exerciseNotes(muscles: ExerciseMuscles): Notes {
+  const notes: Notes = {}
+  for (const id of muscles.secondary) notes[id] = 'Helper'
+  for (const id of muscles.primary) notes[id] = 'Main'
+  return notes
 }
 
 export const describeMuscles = (muscles: ExerciseMuscles) =>
@@ -51,7 +58,7 @@ export function MuscleThumb({ exercise }: { exercise: Exercise | undefined }) {
       </button>
       {open && (
         <Sheet title={exercise?.name ?? 'Exercise'} onClose={() => setOpen(false)}>
-          <BodyModel levels={exerciseLevels(muscles)} label={text} />
+          <BodyModel levels={exerciseLevels(muscles)} notes={exerciseNotes(muscles)} label={text} />
           <div className="space-y-1 text-sm">
             <p><span className="font-semibold text-lime-400">Main:</span> {muscles.primary.map(muscleLabel).join(', ') || '—'}</p>
             <p><span className="font-semibold text-zinc-300">Helpers:</span> {muscles.secondary.map(muscleLabel).join(', ') || '—'}</p>

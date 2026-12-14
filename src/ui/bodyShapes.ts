@@ -28,6 +28,39 @@ export const SILHOUETTE: Part[] = [
   { mirror: true, d: 'M44 80 C36 108 30 138 27 168 C23 192 20 214 17 238 C13 252 15 264 22 268 C31 268 35 256 33 244 C38 220 44 196 49 172 C54 144 60 118 67 100 Z' },
 ]
 
+/**
+ * Where the name of a muscle goes when the labels are on: the spot on the body the line
+ * starts from (x, y on the same grid), which side the name stands on, and how far down.
+ * Spots on the right half are already flipped.
+ */
+export type Label = { x: number; y: number; side: 'left' | 'right'; at: number }
+
+export const LABELS: Record<'front' | 'back', Partial<Record<MuscleId, Label>>> = {
+  front: {
+    'upper-back': { x: 78, y: 77, side: 'left', at: 56 },
+    'side-delts': { x: 38, y: 100, side: 'left', at: 96 },
+    biceps: { x: 36, y: 146, side: 'left', at: 140 },
+    forearms: { x: 27, y: 208, side: 'left', at: 196 },
+    calves: { x: 62, y: 338, side: 'left', at: 330 },
+    'front-delts': { x: 138, y: 94, side: 'right', at: 70 },
+    chest: { x: 122, y: 104, side: 'right', at: 108 },
+    abs: { x: 108, y: 158, side: 'right', at: 150 },
+    obliques: { x: 128, y: 172, side: 'right', at: 194 },
+    quads: { x: 124, y: 256, side: 'right', at: 262 },
+  },
+  back: {
+    'upper-back': { x: 84, y: 88, side: 'left', at: 60 },
+    'rear-delts': { x: 40, y: 100, side: 'left', at: 100 },
+    triceps: { x: 36, y: 146, side: 'left', at: 140 },
+    forearms: { x: 27, y: 208, side: 'left', at: 196 },
+    calves: { x: 62, y: 338, side: 'left', at: 330 },
+    lats: { x: 128, y: 142, side: 'right', at: 110 },
+    'lower-back': { x: 108, y: 168, side: 'right', at: 160 },
+    glutes: { x: 124, y: 218, side: 'right', at: 212 },
+    hamstrings: { x: 124, y: 268, side: 'right', at: 264 },
+  },
+}
+
 // ---- Front ----
 
 export const FRONT: MusclePart[] = [

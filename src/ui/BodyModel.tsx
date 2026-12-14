@@ -1,9 +1,13 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { muscleLabel } from '../data/muscles'
 import type { MuscleId } from '../data/types'
-import { BACK, FRONT, SILHOUETTE, type MusclePart, type Part } from './bodyShapes'
+import { BACK, FRONT, LABELS, SILHOUETTE, type MusclePart, type Part } from './bodyShapes'
 
 /** How strongly each muscle is lit, from 0 (not at all) to 1 (fully). */
 export type Levels = Partial<Record<MuscleId, number>>
+
+/** A short note shown under a muscle's name when the labels are on, e.g. "9 sets". */
+export type Notes = Partial<Record<MuscleId, string>>
 
 // Yellow for a little work, orange in the middle, red for the most.
 const HEAT = [[250, 204, 21], [251, 146, 60], [239, 68, 68]]
@@ -27,9 +31,14 @@ function both(part: Part, draw: (d: string) => ReactNode): ReactNode {
   ) : draw(part.d)
 }
 
-function Figure({ parts, levels }: { parts: MusclePart[]; levels: Levels }) {
+type View = 'front' | 'back'
+
+function Figure({ view, levels, notes, labelled }: { view: View; levels: Levels; notes: Notes; labelled: boolean }) {
+  const parts = view === 'front' ? FRONT : BACK
+  const names = parts.map((p) => p.id).filter((id, i, all) => all.indexOf(id) === i)
   return (
-    <svg viewBox="0 0 200 430" className="h-full w-full" aria-hidden="true">
+    // With the labels on, the picture is wider so the names have room beside the body.
+    <svg viewBox={labelled ? '-86 0 372 430' : '0 0 200 430'} className="h-full w-full" aria-hidden="true">
       <defs>
         <linearGradient id="bm-skin" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#3f3f46" />
@@ -75,38 +84,106 @@ function Figure({ parts, levels }: { parts: MusclePart[]; levels: Levels }) {
           </g>
         )
       })}
+
+      {labelled && names.map((id) => {
+        const spot = LABELS[view][id]
+        const level = levels[id] ?? 0
+        if (!spot || level <= 0) return null
+        const left = spot.side === 'left'
+        const edge = left ? -2 : 202
+        const tx = left ? -6 : 206
+        const anchor = left ? 'end' : 'start'
+        return (
+          <g key={id}>
+            <polyline points={`${spot.x},${spot.y} ${left ? edge + 12 : edge - 12},${spot.at} ${edge},${spot.at}`} fill="none" stroke="#a1a1aa" strokeWidth="1" />
+            <circle cx={spot.x} cy={spot.y} r="2.5" fill="#fafafa" stroke="#18181b" strokeWidth="1" />
+            <text x={tx} y={spot.at - (notes[id] ? 1 : -4)} textAnchor={anchor} fontSize="13" fontWeight="600" fill="#f4f4f5">
+              {muscleLabel(id)}
+            </text>
+            {notes[id] && (
+              <text x={tx} y={spot.at + 12} textAnchor={anchor} fontSize="11" fill={heat(level)}>
+                {notes[id]}
+              </text>
+            )}
+          </g>
+        )
+      })}
     </svg>
   )
 }
 
+function Legend() {
+  return (
+    <div className="mx-auto mt-2 w-48 max-w-full">
+      <div className="h-1.5 rounded-full" style={{ background: `linear-gradient(to right, ${heat(0)}, ${heat(0.5)}, ${heat(1)})` }} />
+      <div className="mt-1 flex justify-between text-[11px] text-zinc-500"><span>Less</span><span>More</span></div>
+    </div>
+  )
+}
+
+const TAB = 'rounded-full px-3 py-1 text-xs font-semibold'
+
 /** Front and back of the body with the chosen muscles lit up. */
 export function BodyModel({
-  levels, label, size = 'large',
+  levels, label, size = 'large', notes = {},
 }: {
   levels: Levels
   /** Read out by screen readers, e.g. "Muscles worked: chest, triceps". */
   label: string
   size?: 'large' | 'small'
+  /** A short note under each muscle's name when the names are shown. */
+  notes?: Notes
 }) {
   const small = size === 'small'
-  return (
-    <div role="img" aria-label={label}>
-      <div className={`flex justify-center ${small ? 'gap-1' : 'gap-3'}`}>
-        {[['Front', FRONT], ['Back', BACK]].map(([name, parts]) => (
-          <figure key={name as string} className={`m-0 text-center ${small ? 'w-9' : 'w-44 max-w-[48%]'}`}>
-            <div className={small ? 'h-[77px]' : 'aspect-[200/430]'}>
-              <Figure parts={parts as MusclePart[]} levels={levels} />
-            </div>
-            {!small && <figcaption className="pt-1 text-xs text-zinc-500">{name as string}</figcaption>}
-          </figure>
+  const [named, setNamed] = useState(false)
+  const [view, setView] = useState<View>('front')
+
+  if (small) {
+    return (
+      <div role="img" aria-label={label} className="flex justify-center gap-1">
+        {(['front', 'back'] as const).map((v) => (
+          <div key={v} className="h-[77px] w-9"><Figure view={v} levels={levels} notes={notes} labelled={false} /></div>
         ))}
       </div>
-      {!small && (
-        <div className="mx-auto mt-2 w-48 max-w-full">
-          <div className="h-1.5 rounded-full" style={{ background: `linear-gradient(to right, ${heat(0)}, ${heat(0.5)}, ${heat(1)})` }} />
-          <div className="mt-1 flex justify-between text-[11px] text-zinc-500"><span>Less</span><span>More</span></div>
+    )
+  }
+
+  return (
+    <div>
+      <div className="mb-2 flex flex-wrap justify-center gap-1.5" role="group" aria-label="How to show the body">
+        <button type="button" aria-pressed={!named} className={`${TAB} ${!named ? 'bg-zinc-100 text-zinc-900' : 'bg-zinc-800 text-zinc-300'}`} onClick={() => setNamed(false)}>
+          Overview
+        </button>
+        <button type="button" aria-pressed={named} className={`${TAB} ${named ? 'bg-zinc-100 text-zinc-900' : 'bg-zinc-800 text-zinc-300'}`} onClick={() => setNamed(true)}>
+          Names
+        </button>
+        {named && (
+          <>
+            <span className="w-2" />
+            {(['front', 'back'] as const).map((v) => (
+              <button key={v} type="button" aria-pressed={view === v} className={`${TAB} ${view === v ? 'bg-lime-400 text-zinc-950' : 'bg-zinc-800 text-zinc-300'}`} onClick={() => setView(v)}>
+                {v === 'front' ? 'Front' : 'Back'}
+              </button>
+            ))}
+          </>
+        )}
+      </div>
+
+      {named ? (
+        <div role="img" aria-label={label} className="mx-auto aspect-[372/430] w-full max-w-[400px]">
+          <Figure view={view} levels={levels} notes={notes} labelled />
+        </div>
+      ) : (
+        <div role="img" aria-label={label} className="flex justify-center gap-3">
+          {(['front', 'back'] as const).map((v) => (
+            <figure key={v} className="m-0 w-44 max-w-[48%] text-center">
+              <div className="aspect-[200/430]"><Figure view={v} levels={levels} notes={notes} labelled={false} /></div>
+              <figcaption className="pt-1 text-xs text-zinc-500">{v === 'front' ? 'Front' : 'Back'}</figcaption>
+            </figure>
+          ))}
         </div>
       )}
+      <Legend />
     </div>
   )
 }
