@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { daysAgo, formatDate, lastDone, newestFirst } from '../data/logic'
 import { weeklyCounts } from '../data/progress'
-import { createRoutine, startWorkout } from '../data/repo'
+import { createRoutine, discardDraft, startWorkout } from '../data/repo'
 import { Button, Card, Page, Sheet, useConfirm } from '../ui/components'
 import { go } from '../ui/router'
 import type { Data } from '../ui/useData'
@@ -44,6 +44,7 @@ function weekDots(data: Data, now = new Date()): boolean[] {
 
 export function Home({ data }: { data: Data }) {
   const start = useStart(data)
+  const confirm = useConfirm()
   const [picking, setPicking] = useState(false)
   const [name, setName] = useState<string | null>(null)
 
@@ -70,9 +71,26 @@ export function Home({ data }: { data: Data }) {
 
       <section className="rounded-3xl bg-gradient-to-br from-lime-400/25 via-zinc-900 to-zinc-900 p-4 ring-1 ring-lime-400/30">
         {data.draft && (
-          <Button variant="primary" className="mb-3 w-full py-4 text-lg" onClick={() => go('workout')}>
-            Resume {data.draft.routineName}
-          </Button>
+          <div className="mb-3 flex gap-2">
+            <Button variant="primary" className="min-w-0 flex-1 py-4 text-lg" onClick={() => go('workout')}>
+              Resume {data.draft.routineName}
+            </Button>
+            <Button
+              variant="danger"
+              className="px-4"
+              aria-label={`Cancel ${data.draft.routineName} workout`}
+              onClick={async () => {
+                const ok = await confirm({
+                  message: `Cancel the ${data.draft!.routineName} workout? Nothing from it will be saved.`,
+                  confirm: 'Cancel workout',
+                  danger: true,
+                })
+                if (ok) await discardDraft()
+              }}
+            >
+              Cancel
+            </Button>
+          </div>
         )}
         <Button
           variant={data.draft ? 'secondary' : 'primary'}
