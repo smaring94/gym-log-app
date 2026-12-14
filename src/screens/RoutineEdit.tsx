@@ -3,6 +3,7 @@ import { newId } from '../data/id'
 import { deleteRoutine, saveRoutine, updateExercise } from '../data/repo'
 import type { Exercise, Routine, RoutineItem } from '../data/types'
 import { Button, Card, Page, Sheet, useConfirm } from '../ui/components'
+import { MuscleThumb } from '../ui/MuscleParts'
 import { go } from '../ui/router'
 import type { Data } from '../ui/useData'
 import { ExerciseFields, ExercisePicker } from './ExercisePicker'
@@ -43,9 +44,12 @@ function Editor({ data, stored }: { data: Data; stored: Routine }) {
         const name = exercise?.name ?? 'Exercise'
         return (
           <Card key={item.id} className="space-y-2">
-            <button type="button" className="min-h-10 w-full text-left font-bold" onClick={() => exercise && setEditing(exercise)}>
-              {name} <span className="text-sm font-normal text-zinc-500">✎</span>
-            </button>
+            <div className="flex items-center gap-3">
+              <MuscleThumb exercise={exercise} />
+              <button type="button" className="min-h-10 min-w-0 flex-1 text-left font-bold" onClick={() => exercise && setEditing(exercise)}>
+                {name} <span className="text-sm font-normal text-zinc-500">✎</span>
+              </button>
+            </div>
             <div className="flex items-center gap-2">
               <label className="flex items-center gap-1 text-sm text-zinc-400">
                 Sets
