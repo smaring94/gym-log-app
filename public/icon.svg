@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Gym Log icon: a flexing figure in the "double biceps" pose. Drawn for this app.
+       The figure is scaled to stay inside the middle 80%, so phones can crop the icon into a circle. -->
+  <defs>
+    <g id="side" stroke="#09090b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- body -->
+      <path d="M256 236 L344 246 Q360 330 314 412 L256 412 Z" fill="#65a30d"/>
+      <!-- trapezius -->
+      <path d="M256 190 Q300 196 332 226 L344 246 L256 256 Z" fill="#84cc16"/>
+      <!-- arm: bicep on top, forearm pointing up -->
+      <path d="M328 224 C350 194 392 188 416 226 L420 166 L466 162 C474 192 478 222 472 252 C466 284 440 298 408 296 C378 296 358 300 342 292 Z" fill="#a3e635"/>
+      <!-- bicep peak -->
+      <path d="M372 224 C384 202 410 204 418 230 C402 244 382 242 372 224 Z" fill="#d9f99d"/>
+      <!-- elbow crease -->
+      <path d="M440 262 Q452 270 466 264" fill="none" stroke-width="4"/>
+      <!-- shoulder -->
+      <circle cx="338" cy="244" r="38" fill="#bef264"/>
+      <!-- fist -->
+      <rect x="408" y="112" width="64" height="62" rx="22" fill="#a3e635"/>
+      <path d="M428 132 L428 154 M448 132 L448 154" stroke-width="4" fill="none"/>
+      <!-- chest -->
+      <path d="M256 254 Q292 232 346 256 Q352 298 304 312 Q270 314 256 302 Z" fill="#a3e635"/>
+      <!-- abs -->
+      <rect x="263" y="324" width="27" height="22" rx="8" fill="#bef264"/>
+      <rect x="263" y="352" width="27" height="22" rx="8" fill="#bef264"/>
+      <rect x="263" y="380" width="27" height="20" rx="8" fill="#bef264"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="#09090b"/>
+  <g transform="translate(256 264) scale(0.88) translate(-256 -264)">
+    <use href="#side"/>
+    <use href="#side" transform="translate(512 0) scale(-1 1)"/>
+    <!-- neck and head -->
+    <rect x="238" y="188" width="36" height="32" rx="10" fill="#84cc16" stroke="#09090b" stroke-width="5"/>
+    <ellipse cx="256" cy="158" rx="28" ry="35" fill="#a3e635" stroke="#09090b" stroke-width="5"/>
+  </g>
+</svg>

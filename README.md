@@ -41,10 +41,9 @@ that device with the file. It is a one-way copy, not a sync.
 npm.cmd test
 ```
 
-```powershell
-node scripts/make-icons.mjs
-```
-
+- The app icon is drawn in `public/icon.svg`. The PNG icons next to it (`icon-192.png`,
+  `icon-512.png`, `apple-touch-icon.png`) are pictures rendered from that file at 192, 512 and
+  180 pixels. Render them again after changing the drawing.
 - `src/data/` holds all data code. Screens only use `repo.ts` and `backup.ts`, which is where
   cloud sync would go.
 - Records have string IDs, `updatedAt` and `deletedAt` (deleting only marks them).
