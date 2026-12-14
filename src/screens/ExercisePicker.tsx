@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { LIBRARY } from '../data/library'
 import { muscleLabel, musclesOf } from '../data/muscles'
 import { createExercise } from '../data/repo'
 import type { Exercise, ExerciseKind } from '../data/types'
@@ -50,6 +51,13 @@ export function ExercisePicker({
   const matches = [...exercises.values()]
     .filter((e) => !e.deletedAt && e.name.toLowerCase().includes(search.trim().toLowerCase()))
     .sort((a, b) => a.name.localeCompare(b.name))
+  const have = new Set([...exercises.values()].filter((e) => !e.deletedAt).map((e) => e.name.trim().toLowerCase()))
+  const q = search.trim().toLowerCase()
+  const fromLibrary = LIBRARY.filter(
+    (e) => !have.has(e.name.toLowerCase()) &&
+      (e.name.toLowerCase().includes(q) || e.group.toLowerCase().includes(q) ||
+        e.muscles.primary.some((id) => muscleLabel(id).toLowerCase().includes(q))),
+  )
 
   return (
     <Sheet title={title} onClose={onClose}>
@@ -81,6 +89,31 @@ export function ExercisePicker({
               </span>
             </Button>
           ))}
+          {fromLibrary.length > 0 && (
+            <>
+              <h3 className="pt-2 text-sm font-bold text-zinc-300">Exercise library</h3>
+              <p className="text-xs text-zinc-400">
+                Common exercises with their muscles checked against two sources. Tap one to add it to your list.
+              </p>
+              {fromLibrary.map((e) => (
+                <Button
+                  key={e.name}
+                  className="w-full py-2 text-left"
+                  disabled={disabled}
+                  onClick={async () =>
+                    onPick(await createExercise({
+                      name: e.name, notes: '', kind: e.kind, perHand: e.perHand ?? false, timed: e.timed, muscles: e.muscles,
+                    }))
+                  }
+                >
+                  <span className="block">{e.name}</span>
+                  <span className="block text-xs font-normal text-zinc-400">
+                    {e.group} · {e.muscles.primary.map(muscleLabel).join(', ')}
+                  </span>
+                </Button>
+              ))}
+            </>
+          )}
         </>
       )}
     </Sheet>
