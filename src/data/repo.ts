@@ -25,7 +25,7 @@ export async function getSessions(): Promise<WorkoutSession[]> {
 }
 
 export async function createExercise(
-  data: Pick<Exercise, 'name' | 'notes' | 'kind' | 'perHand' | 'timed'>,
+  data: Pick<Exercise, 'name' | 'notes' | 'kind' | 'perHand' | 'timed' | 'muscles'>,
 ): Promise<string> {
   const id = newId()
   await db.exercises.add({ ...data, ...stamp(), id })

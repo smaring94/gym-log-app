@@ -2,6 +2,7 @@ import { ActiveWorkout } from './screens/ActiveWorkout'
 import { Calendar } from './screens/Calendar'
 import { History, SessionDetail } from './screens/History'
 import { Home } from './screens/Home'
+import { MuscleBalance } from './screens/MuscleBalance'
 import { RoutineDetail } from './screens/RoutineDetail'
 import { RoutineEdit } from './screens/RoutineEdit'
 import { Settings } from './screens/Settings'
@@ -15,6 +16,7 @@ export function App() {
   if (!data) return <p className="p-6 text-zinc-400">Loading…</p>
 
   if (page === 'workout') return <ActiveWorkout data={data} />
+  if (page === 'muscles') return <MuscleBalance data={data} />
   if (page === 'routine' && id) return <RoutineDetail data={data} id={id} />
   if (page === 'edit' && id) return <RoutineEdit data={data} id={id} />
   if (page === 'history' && id) return <SessionDetail key={id} data={data} id={id} />

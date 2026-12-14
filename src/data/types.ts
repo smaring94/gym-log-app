@@ -13,6 +13,18 @@ export interface Person extends Record_ {
 
 export type ExerciseKind = 'weighted' | 'bodyweight'
 
+export type MuscleId =
+  | 'chest' | 'front-delts' | 'side-delts' | 'rear-delts'
+  | 'biceps' | 'triceps' | 'forearms'
+  | 'lats' | 'upper-back' | 'lower-back'
+  | 'abs' | 'obliques'
+  | 'glutes' | 'quads' | 'hamstrings' | 'calves'
+
+export interface ExerciseMuscles {
+  primary: MuscleId[]
+  secondary: MuscleId[]
+}
+
 export interface Exercise extends Record_ {
   name: string
   notes: string
@@ -21,6 +33,8 @@ export interface Exercise extends Record_ {
   perHand: boolean
   /** Held for time (planks): the "reps" number means seconds. */
   timed?: boolean
+  /** Muscles worked. When missing, the built-in guess for that exercise is used. */
+  muscles?: ExerciseMuscles
 }
 
 export interface RoutineItem {

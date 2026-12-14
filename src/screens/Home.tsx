@@ -61,6 +61,7 @@ export function Home({ data }: { data: Data }) {
         )
       })}
       <Button className="w-full" onClick={() => setName('')}>+ New routine</Button>
+      <Button className="w-full" onClick={() => go('muscles')}>Muscle balance</Button>
       {name !== null && (
         <Sheet title="New routine" onClose={() => setName(null)}>
           <form

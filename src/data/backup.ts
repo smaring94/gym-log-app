@@ -44,7 +44,8 @@ export function parseBackup(text: string): Backup {
   if (data.version !== 1) throw new Error('This backup was made by a different version of the app.')
   const ok =
     every(data.people, (p) => isRecord(p) && isStr(p.name) && isNum(p.order)) &&
-    every(data.exercises, (e) => isRecord(e) && isStr(e.name) && isStr(e.notes) && isStr(e.kind) && typeof e.perHand === 'boolean') &&
+    every(data.exercises, (e) => isRecord(e) && isStr(e.name) && isStr(e.notes) && isStr(e.kind) && typeof e.perHand === 'boolean' &&
+      (e.muscles === undefined || (isObj(e.muscles) && Array.isArray(e.muscles.primary) && Array.isArray(e.muscles.secondary)))) &&
     every(data.routines, (r) => isRecord(r) && isStr(r.name) && isNum(r.order) &&
       every(r.items, (i) => isStr(i.id) && isStr(i.exerciseId) && isNum(i.targetSets) && (i.targetReps === null || isNum(i.targetReps)))) &&
     every(data.sessions, (s) => isRecord(s) && isStr(s.date) && isStr(s.routineId) && isStr(s.routineName) && isStr(s.notes) &&

@@ -1,12 +1,16 @@
 import { useState, type ReactNode } from 'react'
+import { muscleLabel, musclesOf } from '../data/muscles'
 import { createExercise } from '../data/repo'
 import type { Exercise, ExerciseKind } from '../data/types'
 import { Button, Sheet } from '../ui/components'
+import { MusclePicker } from '../ui/MuscleParts'
+
+type Editable = Pick<Exercise, 'name' | 'notes' | 'kind' | 'perHand' | 'timed' | 'muscles'>
 
 export function ExerciseFields({
   value, onChange,
 }: {
-  value: Pick<Exercise, 'name' | 'notes' | 'kind' | 'perHand' | 'timed'>
+  value: Editable & { id?: string }
   onChange: (patch: Partial<Exercise>) => void
 }) {
   return (
@@ -25,6 +29,7 @@ export function ExerciseFields({
         Timed (seconds instead of reps)
       </label>
       <input className="w-full" aria-label="Notes" placeholder="Notes (optional)" value={value.notes} onChange={(e) => onChange({ notes: e.target.value })} />
+      <MusclePicker value={musclesOf(value)} onChange={(muscles) => onChange({ muscles })} />
     </div>
   )
 }
@@ -41,7 +46,7 @@ export function ExercisePicker({
   disabled?: boolean
 }) {
   const [search, setSearch] = useState('')
-  const [creating, setCreating] = useState<Pick<Exercise, 'name' | 'notes' | 'kind' | 'perHand' | 'timed'> | null>(null)
+  const [creating, setCreating] = useState<Editable | null>(null)
   const matches = [...exercises.values()]
     .filter((e) => !e.deletedAt && e.name.toLowerCase().includes(search.trim().toLowerCase()))
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -69,8 +74,11 @@ export function ExercisePicker({
             + New exercise
           </Button>
           {matches.map((e) => (
-            <Button key={e.id} className="w-full text-left" disabled={disabled} onClick={() => onPick(e.id)}>
-              {e.name}
+            <Button key={e.id} className="w-full py-2 text-left" disabled={disabled} onClick={() => onPick(e.id)}>
+              <span className="block">{e.name}</span>
+              <span className="block text-xs font-normal text-zinc-400">
+                {musclesOf(e).primary.map(muscleLabel).join(', ') || 'No muscles set'}
+              </span>
             </Button>
           ))}
         </>
