@@ -1,4 +1,5 @@
 import { ActiveWorkout } from './screens/ActiveWorkout'
+import { Calendar } from './screens/Calendar'
 import { History, SessionDetail } from './screens/History'
 import { Home } from './screens/Home'
 import { RoutineDetail } from './screens/RoutineDetail'
@@ -19,7 +20,15 @@ export function App() {
   if (page === 'history' && id) return <SessionDetail key={id} data={data} id={id} />
   return (
     <>
-      {page === 'history' ? <History data={data} /> : page === 'settings' ? <Settings /> : <Home data={data} />}
+      {page === 'calendar' ? (
+        <Calendar data={data} />
+      ) : page === 'history' ? (
+        <History data={data} />
+      ) : page === 'settings' ? (
+        <Settings />
+      ) : (
+        <Home data={data} />
+      )}
       <TabBar current={page} />
     </>
   )

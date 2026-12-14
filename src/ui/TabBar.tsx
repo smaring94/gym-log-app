@@ -2,6 +2,7 @@ import { go } from './router'
 
 const TABS = [
   { path: '', label: 'Routines' },
+  { path: 'calendar', label: 'Calendar' },
   { path: 'history', label: 'History' },
   { path: 'settings', label: 'Settings' },
 ]
